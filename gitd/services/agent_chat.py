@@ -68,7 +68,7 @@ PROVIDERS = {
     # MartLLM — OpenAI-compatible gateway, same tool-calling loop as openrouter.
     "martllm": {
         "label": "MartLLM",
-        "models": ["anthropic/claude-sonnet-4.6", "google/gemini-3-flash", "deepseek/deepseek-v4-flash"],
+        "models": ["deepseek/deepseek-v4.1-flash", "z-ai/glm-5.3", "moonshotai/kimi-k2.6"],
     },
     "ollama": {
         "label": "Ollama (local)",
@@ -610,7 +610,7 @@ def _chat_martllm(session: ChatSession, user_message: str):
         user_message,
         api_key=os.environ.get("MARTLLM_API_KEY", settings.martllm_api_key or ""),
         base_url="https://api.martllm.com/v1",
-        default_model="anthropic/claude-sonnet-4.6",
+        default_model="deepseek/deepseek-v4.1-flash",
     )
 
 

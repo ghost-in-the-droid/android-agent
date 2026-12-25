@@ -63,13 +63,13 @@ def test_martllm_uses_its_endpoint_and_env_key(stub_env, monkeypatch):
         _resp(_msg(content="all done", tool_calls=None)),
     ]
     _install_fake_openai(monkeypatch, responses, recorder)
-    session = agent_chat.create_session(device="dev", provider="martllm", model="deepseek/deepseek-v4-flash")
+    session = agent_chat.create_session(device="dev", provider="martllm", model="deepseek/deepseek-v4.1-flash")
 
     events = list(agent_chat.chat_turn(session, "do the thing"))
 
     assert recorder["base_url"] == "https://api.martllm.com/v1"
     assert recorder["api_key"] == "mk-from-env"
-    assert [c["model"] for c in recorder["calls"]] == ["deepseek/deepseek-v4-flash"] * 2
+    assert [c["model"] for c in recorder["calls"]] == ["deepseek/deepseek-v4.1-flash"] * 2
     # the tool result is fed back before the second model turn
     assert recorder["calls"][1]["messages"][-1]["role"] == "tool"
     assert any(e["type"] == "text" and e["content"] == "all done" for e in events)
@@ -87,4 +87,4 @@ def test_martllm_creds_fall_back_to_settings_and_default_model(stub_env, monkeyp
     session = agent_chat.create_session(device="dev", provider="martllm", model="")
     list(agent_chat._chat_martllm(session, "hello"))
     assert recorder["api_key"] == "mk-from-config"
-    assert recorder["calls"][0]["model"] == "anthropic/claude-sonnet-4.6"
+    assert recorder["calls"][0]["model"] == "deepseek/deepseek-v4.1-flash"
