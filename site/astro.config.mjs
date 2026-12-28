@@ -13,7 +13,7 @@ export default defineConfig({
 			tagline: 'Open-source Android automation framework',
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/ghost-in-the-droid/android-agent' },
-				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/gmvDX4Juk' },
+				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/xMHrC8pBxw' },
 			],
 			customCss: ['./src/styles/custom.css'],
 			head: [

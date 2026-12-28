@@ -148,5 +148,5 @@ Open a GitHub issue with:
 ## Questions?
 
 - Open a GitHub Discussion for questions
-- Join our [Discord](https://discord.gg/gmvDX4Juk) for real-time help
+- Join our [Discord](https://discord.gg/xMHrC8pBxw) for real-time help
 - Tag `@maintainers` for urgent issues
