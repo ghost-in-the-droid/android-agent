@@ -87,7 +87,7 @@ Before submitting:
 
 ## Getting help
 
-- **Discord**: [join our server](https://discord.gg/gmvDX4Juk) to share what you build and get help
+- **Discord**: [join our server](https://discord.gg/xMHrC8pBxw) to share what you build and get help
 - **GitHub Issues**: use the `skill-question` label
 - **`ghost doctor`**: diagnoses local skill-authoring environment
 - **[Publishing Skills](/skills/publishing/)** — canonical reference for the flow
