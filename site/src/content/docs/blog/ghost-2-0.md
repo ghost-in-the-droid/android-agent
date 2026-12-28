@@ -180,4 +180,4 @@ Every episode, the judge's call and the full replay are on the boards. Ghost aga
 
 Ghost 2.0 is the new agent core. The rest of what you know from 1.6 - the skills, the hub, the human-in-the-loop steps - is unchanged.
 
-[Join the Discord](https://discord.gg/gmvDX4Juk) to run it on your own phone and tell us what happens. Independent runs are the evidence we want most.
+[Join the Discord](https://discord.gg/xMHrC8pBxw) to run it on your own phone and tell us what happens. Independent runs are the evidence we want most.
