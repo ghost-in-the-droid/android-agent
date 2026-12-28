@@ -22,7 +22,7 @@ ghost skill verify <author>/<slug> --push   # same, and open the PR
 
 That accepted run is your first Verifier medal.
 
-Or ask in #verify-requests on [Discord](https://discord.gg/xMHrC8pBxw).
+Or ask in #verify-requests on [Discord](https://discord.gg/gmvDX4Juk).
 
 ---
 

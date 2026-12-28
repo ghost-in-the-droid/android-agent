@@ -124,4 +124,4 @@ Skill mining and automatic adaptation are planned work. They aren't shipped feat
 
 For now, Ghost knows more routes through your apps, and you get a record you can inspect before sending it through the screen.
 
-[Join the Discord](https://discord.gg/xMHrC8pBxw) to share the skills and things you build with Ghost, report failures, and get support. Bring your phone. Help teach the ghost.
+[Join the Discord](https://discord.gg/gmvDX4Juk) to share the skills and things you build with Ghost, report failures, and get support. Bring your phone. Help teach the ghost.
