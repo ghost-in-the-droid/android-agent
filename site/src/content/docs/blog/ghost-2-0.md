@@ -1,6 +1,6 @@
 ---
 title: "19x cheaper, 44% more tasks solved: Ghost 2.0"
-description: "A rebuilt agent core, benchmarked on AndroidWorld and MobileWorld. Competitive with droidrun and M3A on AndroidWorld, highest score on MobileWorld, several times cheaper, and a large jump over Ghost 1.6 on the same model, with the method and the caveats on the record."
+description: "A rebuilt agent core, benchmarked on AndroidWorld and MobileWorld. Competitive with Mobilerun and M3A on AndroidWorld, highest score on MobileWorld, several times cheaper, and a large jump over Ghost 1.6 on the same model, with the method and the caveats on the record."
 ---
 
 Ghost 2.0 rebuilds the part that reads the screen, decides, and acts. On the same phone tasks and the same model, it solves **44% more tasks than Ghost 1.6** while spending **about 9x fewer tokens**. Against other mobile agents it is competitive on task success on [AndroidWorld](https://github.com/google-research/android_world), has the highest score on [MobileWorld](https://github.com/Tongyi-MAI/MobileWorld), and is 7x to 37x cheaper on AndroidWorld (with prompt caching; 2x to 7x at flat list price).
@@ -55,20 +55,20 @@ This is one model and one seed. It tells us what the new core changed, not where
 
 ## How does it compare with other agents?
 
-We ran Ghost against [droidrun vision](https://droidrun.ai), [M3A](https://github.com/google-research/android_world/blob/main/android_world/agents/m3a.py) (AndroidWorld baseline, Google) and [mobile-use](https://minitap.ai) on two public benchmarks, same model for all four ([DeepSeek-V4.1-Flash](https://www.deepseek.com) over a raw API), one try per task per seed: three seeds on AndroidWorld, one on MobileWorld. Each benchmark's own checker decides what counts as solved. On task success Ghost holds its own; the clearest gap is cost.
+We ran Ghost against [Mobilerun 0.7.4 (droidrun), vision on](https://github.com/droidrun/mobilerun), [M3A](https://github.com/google-research/android_world/blob/main/android_world/agents/m3a.py) (AndroidWorld baseline, Google) and [mobile-use](https://minitap.ai) on two public benchmarks, same model for all four ([DeepSeek-V4.1-Flash](https://www.deepseek.com) over a raw API), one try per task per seed: three seeds on AndroidWorld, one on MobileWorld. Each benchmark's own checker decides what counts as solved. On task success Ghost holds its own; the clearest gap is cost.
 
 ### What a task costs (where Ghost wins)
 
 Every agent solves the tasks with the same model, so the difference is how much work each one spends to get there. Ghost spends the least by a wide margin.
 
 <figure style="margin:1.5rem 0">
-<svg viewBox="0 0 620 210" role="img" aria-label="Cost per AndroidWorld episode at one list price for all agents, with the cache discount: Ghost 2.0 $0.0037, droidrun vision $0.0276, M3A $0.0625, mobile-use $0.1387." style="width:100%;height:auto;font-family:inherit;color:inherit">
+<svg viewBox="0 0 620 210" role="img" aria-label="Cost per AndroidWorld episode at one list price for all agents, with the cache discount: Ghost 2.0 $0.0037, Mobilerun $0.0276, M3A $0.0625, mobile-use $0.1387." style="width:100%;height:auto;font-family:inherit;color:inherit">
 <g fill="currentColor" font-size="14">
 <text x="0" y="20" font-weight="700" font-size="15">What one AndroidWorld task costs (per episode)</text>
 <text x="0" y="52" font-size="13" font-weight="700" fill="#3fb68b">Ghost 2.0</text>
 <rect x="150" y="42" width="9" height="16" rx="3" fill="#3fb68b"></rect>
 <text x="167" y="55" font-size="13" font-weight="700" fill="#3fb68b">$0.0037</text>
-<text x="0" y="78" font-size="13">droidrun vision</text>
+<text x="0" y="78" font-size="13">Mobilerun</text>
 <rect x="150" y="68" width="68" height="16" rx="3" fill="currentColor" opacity=".3"></rect>
 <text x="226" y="81" font-size="13">$0.0276  (7.4x)</text>
 <text x="0" y="104" font-size="13">M3A</text>
@@ -78,25 +78,25 @@ Every agent solves the tasks with the same model, so the difference is how much 
 <rect x="150" y="120" width="340" height="16" rx="3" fill="currentColor" opacity=".3"></rect>
 <text x="498" y="133" font-size="13">$0.1387  (37.1x)</text>
 <text x="0" y="170" font-size="11.5" opacity=".65">One list price for every agent (DeepSeek-V4.1-Flash list: $0.30 in / $0.006 cached / $1.20 out per 1M tokens), with the cache discount.</text>
-<text x="0" y="190" font-size="11.5" opacity=".65">Without the cache discount: Ghost $0.0241, droidrun $0.0589, M3A $0.0784, mobile-use $0.1640 (2.4x / 3.2x / 6.8x).</text>
+<text x="0" y="190" font-size="11.5" opacity=".65">Without the cache discount: Ghost $0.0241, Mobilerun $0.0589, M3A $0.0784, mobile-use $0.1640 (2.4x / 3.2x / 6.8x).</text>
 </g>
 </svg>
 </figure>
 
-Priced at one list price for every agent (DeepSeek-V4.1-Flash's list price), one AndroidWorld episode costs Ghost **$0.0037**, against $0.0276 for droidrun vision, $0.0625 for M3A and $0.1387 for mobile-use: 7.4x, 16.7x and 37.1x more. Strip the cache discount and the gaps narrow to 2.4x, 3.2x and 6.8x, because cache reuse is most of the difference (next chart). On MobileWorld, Ghost costs $0.0105 per episode against $0.1299 (droidrun), $0.1271 (M3A) and $0.2878 (mobile-use): 12.4x, 12.1x and 27.4x more (1.2x to 2.4x without the discount). Our pre-registered headline for cost was the flat list price (the without-cache figures above); we report the cache-discounted number alongside because the shared provider caches automatically for every agent.
+Priced at one list price for every agent (DeepSeek-V4.1-Flash's list price), one AndroidWorld episode costs Ghost **$0.0037**, against $0.0276 for Mobilerun, $0.0625 for M3A and $0.1387 for mobile-use: 7.4x, 16.7x and 37.1x more. Strip the cache discount and the gaps narrow to 2.4x, 3.2x and 6.8x, because cache reuse is most of the difference (next chart). On MobileWorld, Ghost costs $0.0105 per episode against $0.1299 (Mobilerun), $0.1271 (M3A) and $0.2878 (mobile-use): 12.4x, 12.1x and 27.4x more (1.2x to 2.4x without the discount). Our pre-registered headline for cost was the flat list price (the without-cache figures above); we report the cache-discounted number alongside because the shared provider caches automatically for every agent.
 
 ### Why it is so much cheaper
 
 Ghost reads almost all of its input from cache, where tokens are priced at a fraction of fresh input. The other agents re-read far more from scratch, and that is the single biggest reason the gap is this wide. All four agents ran against the same provider's automatic prompt cache and none of them configures caching, so these shares are a like-for-like read on one accounting basis.
 
 <figure style="margin:1.5rem 0">
-<svg viewBox="0 0 620 205" role="img" aria-label="Share of input read from cache on AndroidWorld: Ghost about 90 percent, droidrun vision 59 percent, M3A 21.5 percent, mobile-use 18 percent." style="width:100%;height:auto;font-family:inherit;color:inherit">
+<svg viewBox="0 0 620 205" role="img" aria-label="Share of input read from cache on AndroidWorld: Ghost about 90 percent, Mobilerun 59 percent, M3A 21.5 percent, mobile-use 18 percent." style="width:100%;height:auto;font-family:inherit;color:inherit">
 <g fill="currentColor" font-size="14">
 <text x="0" y="20" font-weight="700" font-size="15">Input read from cache (AndroidWorld)</text>
 <text x="0" y="52" font-size="13" font-weight="700" fill="#3fb68b">Ghost 2.0</text>
 <rect x="150" y="42" width="324" height="16" rx="3" fill="#3fb68b"></rect>
 <text x="482" y="55" font-size="13" font-weight="700" fill="#3fb68b">~90%</text>
-<text x="0" y="78" font-size="13">droidrun vision</text>
+<text x="0" y="78" font-size="13">Mobilerun</text>
 <rect x="150" y="68" width="212" height="16" rx="3" fill="currentColor" opacity=".3"></rect>
 <text x="370" y="81" font-size="13">59%</text>
 <text x="0" y="104" font-size="13">M3A</text>
@@ -116,10 +116,10 @@ Per AndroidWorld task Ghost reads about 77k input tokens and calls the model 16 
 ### AndroidWorld: task success, no lead either way
 
 <figure style="margin:1.5rem 0">
-<svg viewBox="0 0 620 210" role="img" aria-label="AndroidWorld pass rate, 116 tasks times 3 seeds. droidrun vision 65.5%, M3A 62.4%, Ghost 61.2%, mobile-use 55.2%. Differences between Ghost, droidrun and M3A are not statistically significant." style="width:100%;height:auto;font-family:inherit;color:inherit">
+<svg viewBox="0 0 620 210" role="img" aria-label="AndroidWorld pass rate, 116 tasks times 3 seeds. Mobilerun 65.5%, M3A 62.4%, Ghost 61.2%, mobile-use 55.2%. Differences between Ghost, Mobilerun and M3A are not statistically significant." style="width:100%;height:auto;font-family:inherit;color:inherit">
 <g fill="currentColor" font-size="14">
 <text x="0" y="20" font-weight="700" font-size="15">AndroidWorld pass rate (116 tasks x 3 seeds)</text>
-<text x="0" y="52" font-size="13">droidrun vision</text>
+<text x="0" y="52" font-size="13">Mobilerun</text>
 <rect x="150" y="42" width="301" height="16" rx="3" fill="currentColor" opacity=".3"></rect>
 <text x="459" y="55" font-size="13">65.5%</text>
 <text x="0" y="78" font-size="13">M3A</text>
@@ -131,18 +131,18 @@ Per AndroidWorld task Ghost reads about 77k input tokens and calls the model 16 
 <text x="0" y="130" font-size="13">mobile-use</text>
 <rect x="150" y="120" width="254" height="16" rx="3" fill="currentColor" opacity=".3"></rect>
 <text x="412" y="133" font-size="13">55.2%</text>
-<text x="0" y="170" font-size="11.5" opacity=".65">Pooled, task-clustered bootstrap 95% CI: droidrun 57.8-73.0, M3A 54.6-69.8, Ghost 53.7-68.4, mobile-use 48.0-62.4.</text>
-<text x="0" y="190" font-size="11.5" opacity=".65">Ghost vs droidrun and Ghost vs M3A are not statistically significant. We do not claim a success lead on AndroidWorld.</text>
+<text x="0" y="170" font-size="11.5" opacity=".65">Pooled, task-clustered bootstrap 95% CI: Mobilerun 57.8-73.0, M3A 54.6-69.8, Ghost 53.7-68.4, mobile-use 48.0-62.4.</text>
+<text x="0" y="190" font-size="11.5" opacity=".65">Ghost vs Mobilerun and Ghost vs M3A are not statistically significant. We do not claim a success lead on AndroidWorld.</text>
 </g>
 </svg>
 </figure>
 
-On AndroidWorld, Ghost solved 61.2% of tasks, against 65.5% for droidrun vision and 62.4% for M3A; neither gap is statistically significant, and we claim no success lead. mobile-use solved 55.2%. 71 of the 116 tasks were used to develop Ghost (on Claude Haiku). On the 27 tasks set aside from tuning, droidrun vision solved 43 of 81 attempts, M3A 38, Ghost 37 and mobile-use 32 (one try, descriptive).
+On AndroidWorld, Ghost solved 61.2% of tasks, against 65.5% for Mobilerun and 62.4% for M3A; neither gap is statistically significant, and we claim no success lead. mobile-use solved 55.2%. 71 of the 116 tasks were used to develop Ghost (on Claude Haiku). On the 27 tasks set aside from tuning, Mobilerun solved 43 of 81 attempts, M3A 38, Ghost 37 and mobile-use 32 (one try, descriptive).
 
 ### MobileWorld: highest score
 
 <figure style="margin:1.5rem 0">
-<svg viewBox="0 0 620 190" role="img" aria-label="MobileWorld tasks passed. Ghost 51 of 80, mobile-use 38 of 80, droidrun 34 of 78, M3A 31 of 80. Ghost clears significance over mobile-use on this single run, exact McNemar p = 0.024, uncorrected for multiple pairs." style="width:100%;height:auto;font-family:inherit;color:inherit">
+<svg viewBox="0 0 620 190" role="img" aria-label="MobileWorld tasks passed. Ghost 51 of 80, mobile-use 38 of 80, Mobilerun 34 of 78, M3A 31 of 80. Ghost clears significance over mobile-use on this single run, exact McNemar p = 0.024, uncorrected for multiple pairs." style="width:100%;height:auto;font-family:inherit;color:inherit">
 <g fill="currentColor" font-size="14">
 <text x="0" y="20" font-weight="700" font-size="15">MobileWorld tasks passed</text>
 <text x="0" y="52" font-size="13" font-weight="700" fill="#3fb68b">Ghost 2.0</text>
@@ -151,18 +151,18 @@ On AndroidWorld, Ghost solved 61.2% of tasks, against 65.5% for droidrun vision 
 <text x="0" y="78" font-size="13">mobile-use</text>
 <rect x="150" y="68" width="224" height="16" rx="3" fill="currentColor" opacity=".3"></rect>
 <text x="382" y="81" font-size="13">38 / 80  (47.5%)</text>
-<text x="0" y="104" font-size="13">droidrun</text>
+<text x="0" y="104" font-size="13">Mobilerun</text>
 <rect x="150" y="94" width="200" height="16" rx="3" fill="currentColor" opacity=".3"></rect>
 <text x="358" y="107" font-size="13">34 / 78  (43.6%)</text>
 <text x="0" y="130" font-size="13">M3A</text>
 <rect x="150" y="120" width="182" height="16" rx="3" fill="currentColor" opacity=".3"></rect>
 <text x="340" y="133" font-size="13">31 / 80  (38.8%)</text>
-<text x="0" y="170" font-size="11.5" opacity=".65">One seed. droidrun had 78 scored tasks. Ghost over mobile-use: exact McNemar p = 0.024, not corrected for multiple pairs. Cost 12 to 27x lower.</text>
+<text x="0" y="170" font-size="11.5" opacity=".65">One seed. Mobilerun had 78 scored tasks. Ghost over mobile-use: exact McNemar p = 0.024, not corrected for multiple pairs. Cost 12 to 27x lower.</text>
 </g>
 </svg>
 </figure>
 
-On MobileWorld, which was never used to develop Ghost, Ghost solved 51 of 80 tasks (63.7%), against 38 for mobile-use (47.5%), 34 of 78 for droidrun vision (43.6%) and 31 for M3A (38.8%). Ghost beat mobile-use on 21 tasks where mobile-use failed, and lost on 8 (exact McNemar p = 0.024, not corrected for multiple comparisons). MobileWorld has one seed so far. Cost is 12.1x to 27.4x lower with the cache discount, 1.2x to 2.4x without.
+On MobileWorld, which was never used to develop Ghost, Ghost solved 51 of 80 tasks (63.7%), against 38 for mobile-use (47.5%), 34 of 78 for Mobilerun (43.6%) and 31 for M3A (38.8%). Ghost beat mobile-use on 21 tasks where mobile-use failed, and lost on 8 (exact McNemar p = 0.024, not corrected for multiple comparisons). MobileWorld has one seed so far. Cost is 12.1x to 27.4x lower with the cache discount, 1.2x to 2.4x without.
 
 ## How we measured
 
@@ -178,7 +178,7 @@ On MobileWorld, which was never used to develop Ghost, Ghost solved 51 of 80 tas
 - These are single-seed results, except the AndroidWorld competitor table, which is three seeds.
 - Across both benchmarks we make no per-pair significance claim in this post; the [Mobile Harness Leaderboard](https://huggingface.co/spaces/CKL/mobile-harness-leaderboard) ranks Ghost first under its published tie rule (paired bootstrap, no multiple-comparison correction; see its Method).
 - Ghost does not retry provider rate-limit errors on AndroidWorld; those give-ups count as failures, which is conservative for Ghost.
-- M3A is allowed to revise its answer; the droidrun swipe bug is upstream, not our setup; tasks that depended on our own setup are excluded and listed on the board.
+- M3A is allowed to revise its answer; the Mobilerun swipe bug is upstream, not our setup; tasks that depended on our own setup are excluded and listed on the board.
 
 ## See the full board
 
