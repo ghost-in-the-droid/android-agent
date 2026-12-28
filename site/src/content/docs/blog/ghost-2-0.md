@@ -79,7 +79,7 @@ Priced at one list price for every agent (DeepSeek-V4.1-Flash's list price), one
 
 ### Why it is so much cheaper
 
-Ghost reads almost all of its input from cache, where tokens are billed at a fraction of fresh input. The other agents re-read far more from scratch, and that is the single biggest reason the gap is this wide.
+Ghost reads almost all of its input from cache, where tokens are billed at a fraction of fresh input. The other agents re-read far more from scratch, and that is the single biggest reason the gap is this wide. All four agents ran against the same provider's automatic prompt cache and none of them configures caching, so these shares are a like-for-like read on one accounting basis.
 
 <figure style="margin:1.5rem 0">
 <svg viewBox="0 0 620 205" role="img" aria-label="Share of input read from cache on AndroidWorld: Ghost about 90 percent, droidrun-vision 59 percent, M3A 21.5 percent, mobile-use 18 percent." style="width:100%;height:auto;font-family:inherit;color:inherit">
@@ -166,7 +166,7 @@ On MobileWorld, Ghost solves **51 of 80** tasks (63.8%), the most of the four: m
 ## What we are not claiming
 
 - No AndroidWorld success lead. On AndroidWorld, Ghost is on par with the best, not ahead.
-- Ghost 2.0 was hillclimbed on 71 of the 116 AndroidWorld tasks, so treat MobileWorld as the cleaner test.
+- Ghost 2.0 was hillclimbed on 71 of the 116 AndroidWorld tasks, so treat MobileWorld, which was never tuned on, as the cleaner test.
 - These are single-seed results, except the AndroidWorld competitor table, which is three seeds.
 - We are not claiming Ghost is reliably ahead of every agent across both benchmarks; that cross-benchmark statistic is still being finalized.
 - Ghost does not retry provider rate-limit errors on AndroidWorld; those give-ups count as failures, which is conservative for Ghost.
@@ -180,4 +180,4 @@ Every episode, the judge's call and the full replay are on the boards. Ghost aga
 
 Ghost 2.0 is the new agent core. The rest of what you know from 1.6 - the skills, the hub, the human-in-the-loop steps - is unchanged.
 
-[Join the Discord](https://discord.gg/xMHrC8pBxw) to run it on your own phone and tell us what happens. Independent runs are the evidence we want most.
+[Join the Discord](https://discord.gg/gmvDX4Juk) to run it on your own phone and tell us what happens. Independent runs are the evidence we want most.

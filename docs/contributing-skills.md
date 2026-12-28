@@ -163,7 +163,7 @@ The score runs from 0 to 100, and each tier also needs a points floor: Draft 0, 
 
 Downloads and likes are displayed and worth 0 points. The numbers come from `skillhub/scoring/v1.json` and change only between seasons with 30 days notice. See the scoring page for the full table.
 
-**Getting to Proven:** file a Verify request (`.github/ISSUE_TEMPLATE/verify_request.yml`) or post in #verify-requests on [Discord](https://discord.gg/xMHrC8pBxw). A verifier runs `ghost skill verify alice/whatsapp-messaging@0.1.0 --push`, which records a signed run and opens a PR adding `verifications/<their-login>-<fingerprint-hash>-<ts>.json` to your skill dir. You approve it as the folder's code owner.
+**Getting to Proven:** file a Verify request (`.github/ISSUE_TEMPLATE/verify_request.yml`) or post in #verify-requests on [Discord](https://discord.gg/gmvDX4Juk). A verifier runs `ghost skill verify alice/whatsapp-messaging@0.1.0 --push`, which records a signed run and opens a PR adding `verifications/<their-login>-<fingerprint-hash>-<ts>.json` to your skill dir. You approve it as the folder's code owner.
 
 Self-runs never count as independent. One device fingerprint counts once. Accounts younger than 14 days have their runs held. Two accounts that verify only each other stop counting after the third pair in 30 days.
 
@@ -284,7 +284,7 @@ Will run `test_case.ref_prompt_variants[0]` once without the skill and once with
 
 ## 13. Getting help
 
-- **Discord**: #help on [our server](https://discord.gg/xMHrC8pBxw)
+- **Discord**: #help on [our server](https://discord.gg/gmvDX4Juk)
 - **GitHub Issues**: label `skill-question`
 - **`ghost skill doctor`**: checks your setup
 - `docs/skill-schema-v2.md` and `docs/skill-taxonomy-soft-vs-hard.md` are the definitive references
