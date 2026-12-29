@@ -25,6 +25,7 @@
   <img src="https://img.shields.io/badge/platforms-Android%20%2B%20iOS-a78bfa" alt="Android + iOS" />
   <img src="https://img.shields.io/badge/inference-cloud%20or%20on--device-22c55e" alt="cloud or on-device" />
   <a href="https://mcptoplist.com/server/io.github.ghost-in-the-droid%2Fandroid-agent"><img src="https://mcptoplist.com/badge/io.github.ghost-in-the-droid%2Fandroid-agent.svg" alt="MCP Toplist: Top 1% of 95K" /></a>
+  <a href="https://glama.ai/mcp/servers/ghost-in-the-droid/android-agent"><img src="https://glama.ai/mcp/servers/ghost-in-the-droid/android-agent/badges/score.svg" alt="Glama score" /></a>
 </p>
 
 ---
