@@ -1,9 +1,11 @@
 ---
 title: "19x cheaper, 44% more tasks solved: Ghost 2.0"
-description: "A rebuilt agent core, benchmarked on AndroidWorld and MobileWorld. Competitive with Mobilerun and M3A on AndroidWorld, highest score on MobileWorld, several times cheaper, and a large jump over Ghost 1.6 on the same model, with the method and the caveats on the record."
+description: "A rebuilt agent core, benchmarked on AndroidWorld and MobileWorld. Highest score on MobileWorld, no success lead claimed on AndroidWorld, 7 to 37x cheaper per task across the two benchmarks, and a large jump over Ghost 1.6 on the same model, with the method and the caveats on the record."
 ---
 
-Ghost 2.0 rebuilds the part that reads the screen, decides, and acts. On the same phone tasks and the same model, it solves **44% more tasks than Ghost 1.6** while spending **about 9x fewer tokens**. Against other mobile agents it is competitive on task success on [AndroidWorld](https://github.com/google-research/android_world), has the highest score on [MobileWorld](https://github.com/Tongyi-MAI/MobileWorld), and is 7x to 37x cheaper on AndroidWorld (with prompt caching; 2x to 7x at flat list price).
+**[Leaderboard](https://huggingface.co/spaces/CKL/mobile-harness-leaderboard) · [GitHub repo](https://github.com/ghost-in-the-droid/android-agent) · [Discord](https://discord.gg/xMHrC8pBxw) · [Docs & site](https://ghostinthedroid.com)**
+
+Ghost 2.0 rebuilds the part that reads the screen, decides, and acts. On the same phone tasks and the same model, it solves **44% more tasks than Ghost 1.6** while spending **about 9x fewer tokens**. Against other mobile agents on the same model, it has the highest score on [MobileWorld](https://github.com/Tongyi-MAI/MobileWorld), a benchmark it was never developed on. On [AndroidWorld](https://github.com/google-research/android_world), neither gap to Mobilerun or M3A is statistically significant, and we claim no success lead. It is 7x to 37x cheaper on AndroidWorld (with prompt caching; 2x to 7x at flat list price).
 
 <figure style="margin:1.5rem 0">
 <video controls muted loop playsinline preload="metadata" poster="/blog/mobile-harness-release-poster.png" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto;border-radius:8px">
